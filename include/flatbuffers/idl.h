@@ -648,6 +648,7 @@ struct IDLOptions {
   bool emit_min_max_enum_values;
   bool swift_implementation_only;
   bool include_dependence_headers;
+  bool disable_enums_reflection;
   bool mutable_buffer;
   bool one_file;
   bool proto_mode;
@@ -800,6 +801,7 @@ struct IDLOptions {
         emit_min_max_enum_values(true),
         swift_implementation_only(false),
         include_dependence_headers(true),
+        disable_enums_reflection(false),
         mutable_buffer(false),
         one_file(false),
         proto_mode(false),

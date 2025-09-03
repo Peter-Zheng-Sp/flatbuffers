@@ -1339,7 +1339,10 @@ class CppGenerator : public BaseGenerator {
     }
     code_ += "";
     GenEnumArray(enum_def);
-    GenEnumStringTable(enum_def);
+
+    if (parser_.opts.disable_enums_reflection) {
+      GenEnumStringTable(enum_def);
+    }
 
     // Generate type traits for unions to map from a type to union enum value.
     if (enum_def.is_union && !enum_def.uses_multiple_type_instances) {

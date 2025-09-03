@@ -105,6 +105,8 @@ const static FlatCOption flatc_options[] = {
   { "", "no-includes", "",
     "Don't generate include statements for included schemas the generated "
     "file depends on (C++, Python, Proto-to-Fbs)." },
+  { "", "no-reflect-enums", "",
+    "Don't generate reflection for enum structures." },
   { "", "gen-mutable", "",
     "Generate accessors that can mutate buffers in-place." },
   { "", "gen-onefile", "",
@@ -565,6 +567,8 @@ FlatCOptions FlatCompiler::ParseFromCommandLineArguments(int argc,
         Warn("warning: --gen-includes is deprecated (it is now default)\n");
       } else if (arg == "--no-includes") {
         opts.include_dependence_headers = false;
+      } else if (arg == "--no-reflect-enums") {
+        opts.disable_enums_reflection = false;
       } else if (arg == "--gen-onefile") {
         opts.one_file = true;
         opts.include_dependence_headers = false;
