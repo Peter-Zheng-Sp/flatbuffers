@@ -282,6 +282,8 @@ const static FlatCOption flatc_options[] = {
     {"", "grpc-callback-api", "",
      "Generate gRPC code using the callback (reactor) API instead of legacy "
      "sync/async."},
+    { "", "no-reflect-enums", "",
+    "Don't generate reflection for enum structures."},
 };
 
 auto cmp = [](FlatCOption a, FlatCOption b) { return a.long_opt < b.long_opt; };
@@ -585,6 +587,8 @@ FlatCOptions FlatCompiler::ParseFromCommandLineArguments(int argc,
         Warn("warning: --gen-includes is deprecated (it is now default)\n");
       } else if (arg == "--no-includes") {
         opts.include_dependence_headers = false;
+      } else if (arg == "--no-reflect-enums") {
+        opts.disable_enums_reflection = false;
       } else if (arg == "--gen-onefile") {
         opts.one_file = true;
         opts.include_dependence_headers = false;
